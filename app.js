@@ -298,6 +298,13 @@ function buildPrompt() {
   const source = sourcePrompt.value;
   charCount.textContent = String(source.length);
 
+  if (!source.trim()) {
+    resultPrompt.value = "";
+    negativePrompt.value = "";
+    replacementList.innerHTML = "";
+    return;
+  }
+
   const { categories, notes } = adaptPrompt(source);
   resultPrompt.value = buildOrderedPrompt(categories);
 
@@ -360,4 +367,5 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 }
 
 buildPrompt();
+
 
