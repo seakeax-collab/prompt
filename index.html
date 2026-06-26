@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <title>Z Image Turbo Prompt</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Z Image Turbo</p>
+          <h1>Prompt Adapter</h1>
+        </div>
+        <button class="icon-button" id="clearButton" type="button" aria-label="入力を消去" title="入力を消去">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <section class="input-panel" aria-labelledby="inputTitle">
+        <div class="section-head">
+          <h2 id="inputTitle">日本語プロンプト</h2>
+          <span id="charCount">0</span>
+        </div>
+        <textarea
+          id="sourcePrompt"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="例: 雨上がりの東京の路地、ネオン、透明な傘、映画のワンシーンのように"
+        ></textarea>
+      </section>
+
+      <section class="controls" aria-label="生成設定">
+        <label>
+          <span>画風</span>
+          <select id="stylePreset">
+            <option value="photo">実写</option>
+            <option value="cinematic">映画風</option>
+            <option value="anime">アニメ</option>
+            <option value="illustration">イラスト</option>
+            <option value="product">商品写真</option>
+            <option value="logo">ロゴ</option>
+          </select>
+        </label>
+
+        <label>
+          <span>比率</span>
+          <select id="ratioPreset">
+            <option value="9:16">9:16</option>
+            <option value="1:1">1:1</option>
+            <option value="16:9">16:9</option>
+            <option value="4:5">4:5</option>
+            <option value="3:2">3:2</option>
+          </select>
+        </label>
+
+        <label>
+          <span>強さ</span>
+          <select id="detailPreset">
+            <option value="balanced">標準</option>
+            <option value="rich">詳細</option>
+            <option value="short">短め</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="toggles" aria-label="追加指定">
+        <label><input id="textSafe" type="checkbox" checked> 文字崩れを抑える</label>
+        <label><input id="handSafe" type="checkbox" checked> 手指崩れを抑える</label>
+        <label><input id="qualityBoost" type="checkbox" checked> 高品質語に置換</label>
+      </section>
+
+      <section class="result-panel" aria-labelledby="resultTitle">
+        <div class="section-head">
+          <h2 id="resultTitle">英語プロンプト</h2>
+          <button id="copyPrompt" type="button">Copy</button>
+        </div>
+        <output id="resultPrompt" class="prompt-output"></output>
+      </section>
+
+      <section class="result-panel compact" aria-labelledby="negativeTitle">
+        <div class="section-head">
+          <h2 id="negativeTitle">Negative</h2>
+          <button id="copyNegative" type="button">Copy</button>
+        </div>
+        <output id="negativePrompt" class="prompt-output"></output>
+      </section>
+
+      <section class="result-panel compact" aria-labelledby="memoTitle">
+        <div class="section-head">
+          <h2 id="memoTitle">置換メモ</h2>
+        </div>
+        <ul id="replacementList" class="replacement-list"></ul>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
